@@ -8,7 +8,7 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'model',
-      text: 'নমস্কার! আমি "ChemiGenius", আপনার রসায়ন বিশেষজ্ঞ এবং টিউটর। আমি আপনাকে রসায়নের জটিল বিষয়গুলো সহজভাবে বুঝতে সাহায্য করব। আপনি পর্যায় সারণি, রাসায়নিক বন্ধন বা জৈব রসায়ন সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।\n\nHello! I am "ChemiGenius", your elite Chemistry Specialist and Tutor. I am here to help you master chemistry concepts from primary to university level. Ask me anything about stoichiometry, organic mechanisms, or molecular geometry!'
+      text: 'নমস্কার! আমি "HK ", আপনার রসায়ন বিশেষজ্ঞ এবং টিউটর। আমি আপনাকে রসায়নের জটিল বিষয়গুলো সহজভাবে বুঝতে সাহায্য করব। আপনি পর্যায় সারণি, রাসায়নিক বন্ধন বা জৈব রসায়ন সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।\n\nHello! I am "HK", your elite Chemistry Specialist and Tutor. I am here to help you master chemistry concepts from primary to university level. Ask me anything about stoichiometry, organic mechanisms, or molecular geometry!'
     }
   ]);
   const [input, setInput] = useState('');
@@ -33,7 +33,7 @@ export default function App() {
 
     try {
       const response = await chatWithGemini(messages, input);
-      setMessages(prev => [...prev, { role: 'model', text: response || 'দুঃখিত, আমি উত্তর দিতে পারছি না।' }]);
+      setMessages(prev => [...prev, { role: 'model', text: response || 'দুঃখিত, আমি HK উত্তর দিতে পারছি না।' }]);
     } catch (error) {
       console.error('Error:', error);
       setMessages(prev => [...prev, { role: 'model', text: 'একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।' }]);
@@ -52,7 +52,7 @@ export default function App() {
               <FlaskConical size={24} />
             </div>
             <div>
-              <h1 className="font-bold text-lg tracking-tight">ChemiGenius AI</h1>
+              <h1 className="font-bold text-lg tracking-tight"> Chemist HK </h1>
               <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">Elite Chemistry Tutor</p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function App() {
           {isLoading && (
             <div className="flex items-center gap-3 text-indigo-600 animate-pulse ml-2">
               <Loader2 className="animate-spin" size={20} />
-              <span className="text-sm font-medium">ChemiGenius চিন্তা করছে... (Thinking...)</span>
+              <span className="text-sm font-medium"> HK চিন্তা করছে... (Waiting...Thinking. )</span>
             </div>
           )}
           <div ref={messagesEndRef} />
@@ -90,7 +90,7 @@ export default function App() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                placeholder="ChemiGenius-কে প্রশ্ন করুন... (Ask ChemiGenius...)"
+                placeholder=" Hk -কে প্রশ্ন করুন... (Ask HK...)"
                 className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-slate-400"
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
@@ -106,7 +106,7 @@ export default function App() {
             </button>
           </div>
           <p className="text-[10px] text-center text-slate-400 mt-3 uppercase tracking-widest font-medium">
-            Powered by ChemiGenius AI • Elite Chemistry Learning
+            Powered by Chemist Hk Shanto   • Elite Chemistry Learning
           </p>
         </div>
       </footer>
